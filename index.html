@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="業務管理"><meta name="theme-color" content="#17345c"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<title>業務管理</title>
+<style>
+:root{--bg:#f1f3f6;--card:#fff;--tx:#16202e;--mut:#6a7686;--pri:#17345c;--lnk:#17345c;--acc:#e8a317;--bd:#e1e6ed;--red:#c43d33;--tag:#e8eef7}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141c;--card:#17202c;--tx:#e7ecf3;--mut:#8e9bad;--pri:#2e5da6;--lnk:#8db6ee;--acc:#f0b43a;--bd:#263243;--red:#ff7b6f;--tag:#223149}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--pri);color:#fff}
+header b{font-size:18px;letter-spacing:.5px}header small{display:block;opacity:.75;font-size:12px;color:#fff}
+header button{background:#ffffff26;color:#fff;border:0;padding:6px 14px;margin:0}
+main{max-width:640px;margin:0 auto;padding:14px 14px 110px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;gap:2px;overflow-x:auto;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);background:var(--card);border-top:1px solid var(--bd)}
+nav button{flex:1;min-width:66px;border:0;background:none;color:var(--mut);padding:10px 6px;border-radius:12px;margin:0;font-size:14px;white-space:nowrap}
+nav button.on{background:var(--tag);color:var(--lnk);font-weight:700}
+h2{font-size:14px;color:var(--mut);font-weight:600;margin:22px 2px 8px}h3{margin:0 0 8px;font-size:20px}h4{margin:16px 0 6px;color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 6px;text-align:center}
+.st b{display:block;font-size:26px;color:var(--lnk);line-height:1.2}
+.tag{background:var(--tag);color:var(--lnk);border-radius:20px;padding:1px 10px;font-size:13px;margin-right:4px}
+.tag.r{background:none;color:var(--red);border:1px solid var(--red)}
+small,.mut{color:var(--mut)}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 14px;margin:6px 6px 0 0}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}button.red{color:var(--red)}
+main>button.pri{width:100%;padding:12px;margin:0 0 12px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;margin-top:10px}
+label{display:block;font-size:14px;color:var(--mut);margin-top:12px}label[hidden]{display:none}
+input,select,textarea{width:100%;max-width:100%;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);margin-top:4px;-webkit-appearance:none;appearance:none;min-height:46px}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+dialog{width:min(560px,100%);max-height:92dvh;overflow:auto;border:0;border-radius:20px 20px 0 0;margin:auto auto 0;background:var(--card);color:var(--tx);padding:18px}
+dialog::backdrop{background:#0008}
+dialog.fm{height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;padding:0;overflow:hidden}
+dialog.fm form{display:flex;flex-direction:column;height:100%}
+.fh{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;border-bottom:1px solid var(--bd);font-size:18px}
+.fh .x{border:0;margin:0;font-size:20px;background:none;color:var(--mut)}
+.fb{flex:1;overflow-y:auto;padding:4px 16px 24px}
+.ff{padding:10px 16px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--bd)}.ff button{width:100%;margin:0;padding:13px;font-size:17px}
+details{border:1px solid var(--bd);border-radius:12px;margin-top:14px;padding:0 12px}
+summary{padding:12px 0;color:var(--lnk);font-weight:600;cursor:pointer}details[open]{padding-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid i,.grid b{padding:10px 0;border-radius:10px;font-weight:400;position:relative;cursor:pointer}
+.grid .today{box-shadow:inset 0 0 0 2px var(--acc)}.grid .sel{background:var(--pri);color:#fff}
+.grid u{position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--acc)}
+.log{border-left:3px solid var(--acc);padding:2px 10px;margin:6px 0;font-size:14px}
+#login{max-width:360px;margin:14vh auto 0;padding:24px 20px;background:var(--card);border:1px solid var(--bd);border-radius:20px}
+#login h2{font-size:22px;color:var(--tx);margin:0 0 6px}#login button{width:100%;margin:16px 0 0;padding:13px}
+</style></head><body>
+<div id="login" hidden>
+<h2>業務管理</h2><small>請輸入帳號與密碼登入</small>
+<label>帳號<input id="em" autocapitalize="none" autocorrect="off" autocomplete="username"></label>
+<label>密碼<input id="pw" type="password" autocomplete="current-password"></label>
+<button class="pri" onclick="login()">登入</button>
+</div>
+<div id="app" hidden>
+<header><div><b>業務管理</b><small id="who"></small></div><button onclick="auth.signOut()">登出</button></header>
+<main id="main"></main><nav id="nav"></nav>
+</div>
+<dialog id="sh"></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== 1. 貼上你的 Firebase 設定 =====
+const CFG={apiKey:"AIzaSyC4a1GS9cIGIjgs5gTN3SxurXNzka6xNVQ",authDomain:"insurance-1cf23.firebaseapp.com",projectId:"insurance-1cf23",appId:"1:1063157398759:web:74371b46faa39568593642"};
+// =====================================
+firebase.initializeApp(CFG);
+const auth=firebase.auth(),db=firebase.firestore(),$=s=>document.querySelector(s),col=n=>db.collection(n);
+const FV=firebase.firestore.FieldValue;
+const STAGES=['初次接觸','需求訪談','提案','待追蹤','未成交'];
+const PAY=['年繳','半年繳','季繳','月繳','一次繳清'];
+const opt=a=>[['','請選擇'],...a.map(x=>[x,x])];
+const INS_P=['富邦產險','國泰世紀產險','新光產險','明台產險','泰安產險','華南產險','兆豐產險','台灣產險','旺旺友聯產險','和泰產險','第一產險','安達產險','三井住友產險','其他'];
+const INS_L=['國泰人壽','富邦人壽','南山人壽','新光人壽','台灣人壽','三商美邦人壽','遠雄人壽','宏泰人壽','保誠人壽','友邦人壽','全球人壽','台新人壽','安聯人壽','中華郵政','其他'];
+const PROD_P=['強制險','任意險（車體／第三人）','竊盜險','火險','地震險','旅平險','責任險','工程險','其他'];
+const PROD_L=['終身壽險','定期壽險','醫療險','實支實付','意外險','防癌險','重大疾病險','長照險','年金險','儲蓄險','投資型保單','其他'];
+const TOPIC=['初次拜訪','需求訪談','提案說明','追蹤聯繫','簽約送件','保單健檢','續保洽談','上課進修','公司會議','業績會報','個人事務'];
+const INTEREST=['不限／未定','壽險','醫療險','意外險','產險（車險）','產險（火險等）','旅平險','年金／儲蓄','投資型'];
+const STC={初次接觸:'#7a8aa3',需求訪談:'#2b7de9',提案:'#8a5cf6',待追蹤:'#e8a317',未成交:'#9aa3af'};
+const F={
+cust:[['name','姓名*'],['phone','手機','tel'],['interest','有興趣的險種',opt(INTEREST)],['source','客戶來源',opt(['轉介紹','陌生開發','社群媒體','既有客戶延伸','活動／說明會','其他'])],['note','備註','textarea'],['--','更多資料'],['address','地址'],['birthday','生日','date'],['email','Email','email'],['job','職業'],['family','家庭狀況',opt(['單身','已婚','已婚有子女','單親','其他'])],['income','年收入',opt(['50 萬以下','50–100 萬','100–200 萬','200–500 萬','500 萬以上'])]],
+prop:[['product','險種*',cb(PROD_P)],['insurer','保險公司',cb(INS_P)],['end','到期日*','date'],['policyNo','保單號碼'],['prem','保費'],['--','車輛資料'],['plate','車牌號碼'],['engine','引擎號碼'],['mfg','出廠日','date'],['lic','發照日','date'],['--','被保人'],['iName','被保人姓名'],['iId','被保人身分證'],['iBirth','被保人生日','date'],['iAddr','被保人地址'],['--','其他'],['sum','保額'],['pay','繳費方式',opt(PAY)],['start','起日','date']],
+life:[['product','險種*',cb(PROD_L)],['insurer','保險公司',cb(INS_L)],['next','下次繳費日*','date'],['policyNo','保單號碼'],['prem','保費'],['iName','被保人姓名'],['--','其他'],['sum','保額'],['pay','繳費方式',opt(PAY)],['start','起日','date'],['end','保單到期日（選填）','date']]
+};
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toLocaleDateString('sv');
+const days=d=>Math.round((new Date(d)-new Date(today()))/864e5);
+const dl=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+const cn=id=>(C.find(c=>c.id==id)||{}).name||'';
+let me,C=[],P=[],E=[],unsub=[],tab='home',cm=new Date(),sel=today(),US=[];
+
+const mail=a=>a.trim().includes('@')?a.trim():a.trim()+'@agent.com',acct=m=>(m||'').replace('@agent.com','');
+function login(){auth.signInWithEmailAndPassword(mail($('#em').value),$('#pw').value).catch(x=>alert('登入失敗：'+x.message))}
+auth.onAuthStateChanged(async u=>{
+ unsub.forEach(f=>f());unsub=[];me=null;
+ $('#login').hidden=!!u;$('#app').hidden=!u;
+ if(!u)return;
+ let s;try{s=await db.doc('users/'+u.uid).get()}catch(x){alert('讀取資料庫失敗：'+x.message);return auth.signOut()}
+ if(!s.exists){alert('找不到使用者資料\n登入帳號：'+u.email+'\nUID：'+u.uid+'\n專案：'+CFG.projectId+'\n\n請到 Firestore 的 users 集合確認：有一筆文件 ID 與上面 UID 完全相同');return auth.signOut()}
+ me={id:u.uid,...s.data()};$('#who').textContent=me.name;
+ const own=c=>col(c).where('ownerId','==',u.uid);
+ unsub=[own('customers').onSnapshot(s=>{C=dl(s);render()}),own('policies').onSnapshot(s=>{P=dl(s);render()}),own('events').onSnapshot(s=>{E=dl(s);render()})];
+ render();
+});
+
+// ---------- 表單 ----------
+const cb=a=>({list:a});
+function inp(k,t,v=''){
+ if(t&&t.list)return `<input name="${k}" list="dl_${k}" value="${e(v)}" placeholder="可選擇，也可自行輸入" autocomplete="off"><datalist id="dl_${k}">${t.list.map(o=>`<option value="${e(o)}">`).join('')}</datalist>`;
+ if(Array.isArray(t))return `<select name="${k}">${t.map(o=>{o=Array.isArray(o)?o:[o,o];return `<option value="${e(o[0])}" ${o[0]==v?'selected':''}>${e(o[1])}</option>`}).join('')}</select>`;
+ if(t=='textarea')return `<textarea name="${k}" rows="3">${e(v)}</textarea>`;
+ return `<input name="${k}" type="${t||'text'}" value="${e(v)}" autocomplete="off">`}
+function form(title,fields,init,save){
+ const d=document.createElement('dialog');d.className='fm';let h='',o=false;
+ fields.forEach(([k,l,t,c])=>{
+  if(k=='--'){h+=(o?'</details>':'')+`<details><summary>${l}</summary>`;o=true;return}
+  h+=`<label ${c?'data-c="'+c+'" hidden':''}>${l}${inp(k,t,init[k])}</label>`});
+ d.innerHTML=`<form><div class="fh"><b>${title}</b><button type="button" class="x" onclick="this.closest('dialog').close()">✕</button></div><div class="fb">${h}${o?'</details>':''}</div><div class="ff"><button class="pri">儲存</button></div></form>`;
+ document.body.append(d);d.onclose=()=>d.remove();
+ fields.forEach(([k,l,t,c])=>{if(l.endsWith('*')&&!c)d.querySelector(`[name="${k}"]`).required=true});
+ const cs=d.querySelector('[name="cid"]');if(cs)cs.onchange=()=>d.querySelectorAll('[data-c]').forEach(x=>x.hidden=!(x.dataset.c=='new'?['__new','__txt'].includes(cs.value):cs.value=='__new'));
+ d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();
+  try{await save(Object.fromEntries(new FormData(ev.target)));d.close();if($('#sh').open)$('#sh').close()}catch(x){alert(x.message)}};
+ d.showModal()}
+function sheet(h){const s=$('#sh');s.innerHTML=h+`<div class="row"><button onclick="$('#sh').close()">關閉</button></div>`;if(!s.open)s.showModal()}
+const add=(n,o)=>col(n).add({...o,ownerId:me.id,createdAt:FV.serverTimestamp()});
+const lines=(fl,o)=>fl.filter(([k])=>o[k]).map(([k,l])=>`<div><small>${l.replace(/[*（(].*$/,'')}：</small>${e(o[k])}</div>`).join('');
+
+// ---------- 畫面 ----------
+function render(){
+ if(!me)return;
+ const t=[['home','待辦'],['cal','行事曆'],['pro','未成交'],['cli','已成交']];
+ if(me.role!='agent')t.push(['team','團隊']);
+ if(me.role=='admin')t.push(['adm','管理']);
+ $('#nav').innerHTML=t.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';render()">${l}</button>`).join('');
+ $('#main').innerHTML=V[tab]();
+}
+const V={};
+V.home=()=>{
+ const r=P.filter(p=>!p.renewed&&(p.type=='life'?p.next:p.end)&&days(p.type=='life'?p.next:p.end)<=30)
+  .map(p=>({p,d:p.type=='life'?p.next:p.end})).sort((a,b)=>a.d<b.d?-1:1);
+ const ev=E.filter(x=>!x.done&&days(x.date)<=7).sort((a,b)=>a.date<b.date?-1:1);
+ const np=C.filter(c=>c.status=='prospect').length,st=(n,l)=>`<div class="st"><b>${n}</b><small>${l}</small></div>`;
+ return `<div class="stats">${st(r.length,'待處理保單')}${st(ev.length,'7 天內行程')}${st(np,'追蹤中客戶')}</div><h2>30 天內到期／繳費</h2>`+(r.map(({p,d})=>{const n=days(d);
+  return `<div class="card"><b>${e(cn(p.cid))}</b> <span class="tag ${n<=7?'r':''}">${n<0?'已逾期 '+-n+' 天':n==0?'今天':n+' 天後'}</span><br>${p.type=='life'?'壽險繳費日':'產險到期日'} ${d}<br><small>${e(p.product)} ${e(p.plate||'')}</small><div class="row"><button class="pri" onclick="done('${p.id}')">${p.type=='life'?'已繳費':'已續保'}</button><button onclick="cd('${p.cid}')">查看客戶</button></div></div>`}).join('')||'<p class="mut">目前沒有需要處理的項目。</p>')
+ +`<h2>7 天內行程</h2>`+(ev.map(evCard).join('')||'<p class="mut">沒有近期行程。</p>');
+};
+async function done(id){const p=P.find(x=>x.id==id);
+ if(p.type=='life'){const n=prompt('下次繳費日（YYYY-MM-DD）',p.next);if(n)await col('policies').doc(id).update({next:n})}
+ else if(confirm('確認此保單已續保？'))await col('policies').doc(id).update({renewed:true})}
+const evCard=x=>`<div class="card"><b>${x.date}${x.time?' '+x.time:''}</b> ${e(x.cname||'')}<br>${e(x.topic||'')} ${x.prod&&x.prod!=INTEREST[0]?`<span class="tag">${e(x.prod)}</span>`:''}${x.note?`<br><small>${e(x.note)}</small>`:''}<div class="row"><button onclick="tg('${x.id}',${!x.done})">${x.done?'取消完成':'完成'}</button><button class="red" onclick="del('events','${x.id}')">刪除</button></div></div>`;
+const tg=(id,v)=>col('events').doc(id).update({done:v});
+function mv(k){cm=new Date(cm.getFullYear(),cm.getMonth()+k,1);render()}
+V.cal=()=>{
+ const y=cm.getFullYear(),m=cm.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ let g=['日','一','二','三','四','五','六'].map(x=>`<small>${x}</small>`).join('')+'<i></i>'.repeat(f);
+ for(let d=1;d<=n;d++){const s=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  g+=`<b class="${s==sel?'sel':s==today()?'today':''}" onclick="sel='${s}';render()">${d}${E.some(x=>x.date==s)?'<u></u>':''}</b>`}
+ return `<div class="card"><div class="row" style="justify-content:space-between;margin:0 0 8px"><button onclick="mv(-1)">‹</button><b>${y} 年 ${m+1} 月</b><button onclick="mv(1)">›</button></div><div class="grid">${g}</div></div>
+ <h2>${sel}</h2><button class="pri" onclick="newEv()">＋ 新增行程</button>`+(E.filter(x=>x.date==sel).map(evCard).join('')||'<p class="mut">這天沒有行程。</p>');
+};
+function newEv(){form('新增行程',[['date','日期*','date'],['time','時間','time'],['topic','要做什麼*',cb(TOPIC)],['cid','客戶（非客戶行程可不選）',[['','（不指定）'],['__new','＋ 新增未成交客戶（建檔）'],['__txt','✎ 自己輸入姓名（不建檔）'],...C.map(c=>[c.id,c.name+(c.status=='prospect'?'':'（已成交）')])]],['nname','客戶姓名*','text','new'],['nphone','手機','tel','np'],['prod','險種（洽談保險時選填）',cb(INTEREST)],['note','備註','textarea']],{date:sel},async v=>{
+ let cid=v.cid,cname=cn(cid);
+ if(cid=='__txt'){if(!v.nname.trim())throw Error('請輸入客戶姓名');cid='';cname=v.nname.trim()}else if(cid=='__new'){if(!v.nname.trim())throw Error('請輸入客戶姓名');const r=await add('customers',{name:v.nname.trim(),phone:v.nphone,interest:v.prod,status:'prospect',stage:'初次接觸',log:[{date:today(),stage:'初次接觸',note:v.topic}]});cid=r.id;cname=v.nname.trim()}
+ await add('events',{date:v.date,time:v.time,cid,cname,topic:v.topic,prod:v.prod,note:v.note,done:false})})}
+V.pro=()=>`<button class="pri" onclick="newC()">＋ 新增未成交客戶</button>`+(C.filter(c=>c.status=='prospect').map(c=>{const l=(c.log||[]).slice(-1)[0]||{};
+ return `<div class="card" style="border-left:4px solid ${STC[c.stage]||'#999'}" onclick="pd('${c.id}')"><b>${e(c.name)}</b> <span class="tag">${c.stage}</span>${c.interest&&c.interest!=INTEREST[0]?`<span class="tag">${e(c.interest)}</span>`:''}<br><small>${e(c.phone||'')} ${l.date||''} ${e(l.note||'')}</small></div>`}).join('')||'<p class="mut">還沒有未成交客戶。</p>');
+function newC(){form('新增未成交客戶',F.cust,{},v=>add('customers',{...v,status:'prospect',stage:'初次接觸',log:[{date:today(),stage:'初次接觸',note:''}]}))}
+function pd(id){const c=C.find(x=>x.id==id);
+ sheet(`<h3>${e(c.name)} <span class="tag">${c.stage}</span></h3>${lines(F.cust,c)}<h4>進度紀錄</h4>`+(c.log||[]).slice().reverse().map(l=>`<div class="log">${l.date}・${l.stage}<br>${e(l.note)}</div>`).join('')
+ +`<div class="row"><button class="pri" onclick="stg('${id}')">更新進度</button><button onclick="ed('${id}')">編輯</button><button onclick="conv('${id}')">轉為已成交</button><button class="red" onclick="del('customers','${id}')">刪除</button></div>`)}
+function stg(id){form('更新進度',[['stage','階段',STAGES],['date','日期','date'],['note','備註','textarea']],{date:today(),stage:C.find(x=>x.id==id).stage},v=>col('customers').doc(id).update({stage:v.stage,log:FV.arrayUnion({date:v.date,stage:v.stage,note:v.note})}))}
+const ed=id=>form('編輯客戶',F.cust,C.find(x=>x.id==id),v=>col('customers').doc(id).update(v));
+async function conv(id){if(!confirm('確定轉為已成交客戶？'))return;
+ await col('customers').doc(id).update({status:'client',stage:'成交',log:FV.arrayUnion({date:today(),stage:'成交',note:''})});$('#sh').close();tab='cli';render()}
+async function del(c,id){if(confirm('確定刪除？無法復原。')){await col(c).doc(id).delete();$('#sh').close()}}
+V.cli=()=>`<button class="pri" onclick="newCli()">＋ 登記已成交客戶</button>`+(C.filter(c=>c.status=='client').map(c=>`<div class="card" onclick="cd('${c.id}')"><b>${e(c.name)}</b> <span class="tag">${P.filter(p=>p.cid==c.id).length} 張保單</span><br><small>${e(c.phone||'')} ${e(c.address||'')}</small></div>`).join('')||'<p class="mut">還沒有已成交客戶。</p>');
+const newCli=()=>form('登記已成交客戶',F.cust,{},v=>add('customers',{...v,status:'client',stage:'成交',log:[]}));
+function cd(id){const c=C.find(x=>x.id==id);if(!c)return;
+ sheet(`<h3>${e(c.name)}</h3>${lines(F.cust,c)}<h4>保單</h4>`+(P.filter(p=>p.cid==id).map(p=>`<div class="card"><b>${p.type=='life'?'壽險':'產險'}</b> ${p.renewed?'<span class="tag">已續保</span>':''}${lines(F[p.type=='life'?'life':'prop'],p)}<div class="row"><button onclick="pe('${p.id}')">編輯</button><button class="red" onclick="del('policies','${p.id}')">刪除</button></div></div>`).join('')||'<p class="mut">尚無保單。</p>')
+ +`<div class="row"><button class="pri" onclick="np('${id}','prop')">＋ 產險</button><button class="pri" onclick="np('${id}','life')">＋ 壽險</button>${c.status=='client'?'':''}<button onclick="ed('${id}')">編輯客戶</button><button class="red" onclick="del('customers','${id}')">刪除客戶</button></div>`)}
+const np=(cid,t)=>form(t=='life'?'新增壽險':'新增產險',F[t],{iName:cn(cid)},v=>add('policies',{...v,cid,type:t,renewed:false}));
+const pe=id=>{const p=P.find(x=>x.id==id);form('編輯保單',F[p.type=='life'?'life':'prop'],p,v=>col('policies').doc(id).update(v))};
+
+// ---------- 主管 ----------
+V.team=()=>{setTimeout(team);return '<div id="t">載入中…</div>'};
+async function team(){
+ const us=dl(await col('users').where('supervisorId','==',me.id).get());let h='';
+ for(const u of us){const cs=dl(await col('customers').where('ownerId','==',u.id).where('status','==','prospect').get());
+  h+=`<h2>${e(u.name)}（${cs.length} 位未成交）</h2>`+cs.map(c=>`<div class="card"><b>${e(c.name)}</b> <span class="tag">${c.stage}</span>`+(c.log||[]).slice().reverse().map(l=>`<div class="log">${l.date}・${l.stage}<br>${e(l.note)}</div>`).join('')+'</div>').join('')}
+ if($('#t'))$('#t').innerHTML=h||'<p class="mut">你目前沒有組員。請管理員在「管理」中指派。</p>'}
+
+// ---------- 管理員 ----------
+V.adm=()=>{setTimeout(adm);return '<div id="a">載入中…</div>'};
+const roleN={agent:'業務員',supervisor:'主管',admin:'管理員'};
+async function adm(){US=dl(await col('users').get());
+ if($('#a'))$('#a').innerHTML=`<button class="pri" onclick="nu()">＋ 建立帳號</button>`+US.map(u=>`<div class="card"><b>${e(u.name)}</b> <span class="tag">${roleN[u.role]}</span><br><small>帳號：${e(acct(u.email))}　主管：${e((US.find(x=>x.id==u.supervisorId)||{}).name||'無')}</small><div class="row"><button onclick="eu('${u.id}')">設定角色／分組</button></div></div>`).join('')}
+const ROLES=Object.entries(roleN),sups=()=>[['','無'],...US.filter(u=>u.role!='agent').map(u=>[u.id,u.name])];
+const nu=()=>form('建立帳號',[['name','姓名*'],['acct','帳號（英文或數字）*'],['pw','初始密碼（至少 6 碼）*'],['role','角色',ROLES],['sup','所屬主管',sups()]],{},async v=>{
+ const a=firebase.apps.find(x=>x.name=='s')||firebase.initializeApp(CFG,'s');
+ const r=await a.auth().createUserWithEmailAndPassword(mail(v.acct),v.pw);await a.auth().signOut();
+ await col('users').doc(r.user.uid).set({name:v.name,email:mail(v.acct),role:v.role,supervisorId:v.sup});adm()});
+const eu=id=>form('設定角色／分組',[['name','姓名*'],['role','角色',ROLES],['supervisorId','所屬主管',sups()]],US.find(x=>x.id==id),async v=>{await col('users').doc(id).update(v);adm()});
+</script></body></html>
