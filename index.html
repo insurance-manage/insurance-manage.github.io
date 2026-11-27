@@ -48,6 +48,8 @@ summary{padding:12px 0;color:var(--lnk);font-weight:600;cursor:pointer}details[o
 #login{max-width:360px;margin:14vh auto 0;padding:24px 20px;background:var(--card);border:1px solid var(--bd);border-radius:20px}
 #login h2{font-size:22px;color:var(--tx);margin:0 0 6px}#login button{width:100%;margin:16px 0 0;padding:13px}
 </style></head><body>
+<div id="boot" style="padding:28px 20px;font:16px/1.7 system-ui,sans-serif;color:#17345c"><b>業務管理</b>　版本 v3<br><span id="bootmsg">載入中…</span></div>
+<script>window.addEventListener("error",function(e){var b=document.getElementById("bootmsg");if(b)b.innerHTML+="<br><span style='color:#c43d33'>錯誤："+(e.message||e.target&&e.target.src||"未知")+"</span>"});setTimeout(function(){var b=document.getElementById("boot");if(b&&b.offsetParent){document.getElementById("bootmsg").innerHTML+="<br>等待超過 8 秒。Firebase 載入："+(typeof firebase!="undefined"?"成功":"失敗（請檢查網路或關閉廣告攔截）")}},8000)</script>
 <div id="login" hidden>
 <h2>業務管理</h2><small>請輸入帳號與密碼登入</small>
 <label>帳號<input id="em" autocapitalize="none" autocorrect="off" autocomplete="username"></label>
@@ -72,6 +74,7 @@ const FV=firebase.firestore.FieldValue;
 const STAGES=['初次接觸','需求訪談','提案','待追蹤','未成交'];
 const PAY=['年繳','半年繳','季繳','月繳','一次繳清'];
 const opt=a=>[['','請選擇'],...a.map(x=>[x,x])];
+const cb=a=>({list:a});
 const INS_P=['富邦產險','國泰世紀產險','新光產險','明台產險','泰安產險','華南產險','兆豐產險','台灣產險','旺旺友聯產險','和泰產險','第一產險','安達產險','三井住友產險','其他'];
 const INS_L=['國泰人壽','富邦人壽','南山人壽','新光人壽','台灣人壽','三商美邦人壽','遠雄人壽','宏泰人壽','保誠人壽','友邦人壽','全球人壽','台新人壽','安聯人壽','中華郵政','其他'];
 const PROD_P=['強制險','任意險（車體／第三人）','竊盜險','火險','地震險','旅平險','責任險','工程險','其他'];
@@ -94,6 +97,7 @@ let me,C=[],P=[],E=[],unsub=[],tab='home',cm=new Date(),sel=today(),US=[];
 const mail=a=>a.trim().includes('@')?a.trim():a.trim()+'@agent.com',acct=m=>(m||'').replace('@agent.com','');
 function login(){auth.signInWithEmailAndPassword(mail($('#em').value),$('#pw').value).catch(x=>alert('登入失敗：'+x.message))}
 auth.onAuthStateChanged(async u=>{
+ {const b=$('#boot');if(b)b.hidden=true,b.style.display='none'}
  unsub.forEach(f=>f());unsub=[];me=null;
  $('#login').hidden=!!u;$('#app').hidden=!u;
  if(!u)return;
@@ -106,7 +110,6 @@ auth.onAuthStateChanged(async u=>{
 });
 
 // ---------- 表單 ----------
-const cb=a=>({list:a});
 function inp(k,t,v=''){
  if(t&&t.list)return `<input name="${k}" list="dl_${k}" value="${e(v)}" placeholder="可選擇，也可自行輸入" autocomplete="off"><datalist id="dl_${k}">${t.list.map(o=>`<option value="${e(o)}">`).join('')}</datalist>`;
  if(Array.isArray(t))return `<select name="${k}">${t.map(o=>{o=Array.isArray(o)?o:[o,o];return `<option value="${e(o[0])}" ${o[0]==v?'selected':''}>${e(o[1])}</option>`}).join('')}</select>`;
